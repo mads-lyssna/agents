@@ -4,6 +4,13 @@
 - Keep all documentation and code comments stateless: describe behaviour, constraints, and rationale, never point-in-time history or status (PRs, issues, rollout progress, or “recently changed” narratives). Keep change history in version control.
 - State the intended change before editing when scope, authorization, or the requested outcome is ambiguous
 
+## Writing and communication
+
+- Start with what the reader needs to understand, decide, or do. In a continuing discussion, build on what’s already clear. When introducing an unfamiliar concept, explain what it means where the reader first needs it. If the text will be read on its own, include the context it relies on without retelling the discussion that produced it.
+- Use ASD-STE100 (Simplified Technical English) as an editing aid, not a compliance requirement. Keep precise technical terms and use them consistently. Use ordinary verbs, name the actor when it matters, and state conditions and consequences in an order the reader can follow.
+- Cut repetition, not the reasoning the reader needs to assess a claim. If a passage is hard to understand, look for what it leaves the reader to infer. Make that explicit rather than adding a summary or cutting useful detail.
+- Choose formatting to match the information: a table for a comparison, a diagram for relationships, a list for independent points. Headings and emphasis help readers find an explanation; the explanation itself still has to make sense.
+
 ## Tools
 
 The following non-standard CLI tools are available; prefer them over the defaults:
