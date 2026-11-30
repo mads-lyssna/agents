@@ -165,33 +165,9 @@ Keep whole-plan acceptance and verification in the entry point or clearly linked
 
 ### 6. Self-check
 
-Before presenting, perform one artifact-bounded handoff pass. Start from the plan's human-readable entry point and read all completed plan artifacts as a fresh executor. Test whether they transfer the approved direction; do not restart repository investigation, reconsider approved decisions, or develop an alternative plan. Follow a source reference only when needed to resolve a concrete concern raised by the artifact.
+Read the completed plan once from its entry point as an executor without the original conversation. Does it preserve the approved outcome and decisions? Could the executor tell where to start, which tasks depend on others, and how to verify completion without making a material decision the user has not approved?
 
-Check:
-
-- No unresolved requirements, material solution-design decisions, or ambiguities remain.
-- Two executors following the plan would preserve the same required behaviour, ownership boundaries, compatibility commitments, and solution design, even if their code shapes differ. If not, resolve and record the missing decision.
-- No material choice is hidden in a TODO, assumption, risk, investigation task, vague instruction, or follow-up decision. Conditional branches have explicit selection rules and specified outcomes.
-- The plan matches the approved digest, and its human-readable entry point preserves the approved outcome and material decisions.
-- No approved scope boundary, experience or behaviour, relied-upon interface, solution-design decision, non-goal, material risk, or delivery shape was silently changed after approval.
-- Scope, out-of-scope items, and important decisions are captured.
-- Every requirement and acceptance criterion is grounded in the current requirements, an existing repository contract, or a material risk.
-- No task or planned mechanism exists solely for speculative flexibility, compatibility, or configuration.
-- Every planned subsystem, abstraction boundary, or substantial custom implementation has a concrete present purpose and rationale.
-- Existing project and ecosystem capabilities were considered where discovery was warranted.
-- Verification guidance is proportional to changed behaviour and material risk.
-- The plan does not force unnecessary machinery, and a simpler implementation remains valid when it satisfies the same contract and constraints.
-- A fresh executor would know where to start.
-- Referenced local files exist.
-- Task/checklist structure is present (using `- [ ]` checkbox format) and every task is a deliverable.
-- Each task fits one focused implementation/review cycle and logical commit, unless an explicitly documented atomicity constraint prevents splitting it.
-- No task is merely a mechanical, validation-only, or bookkeeping step.
-- Have we accidentally turned a convenient narrative sequence into a required delivery sequence?
-- Material prerequisites and their reasons are explicit; workstream grouping and concurrency remain with the executor within those constraints.
-- Whole-plan acceptance and verification are separate from arbitrary final-task ownership.
-- Supporting docs are not accidentally written as task contracts.
-
-Fix obvious transfer gaps that remain within the approved digest. If a fix would materially change the approved outcome, scope, solution design, experience, contract surface, risks, delivery shape, or base path, stop and present a revised digest for approval. Do not begin another general review cycle after making corrections.
+Follow source references only to resolve a concrete handoff concern. Fix gaps within the approved digest; if a fix would materially change it, ask the user to approve a revised digest. Do not restart the investigation or repeat the self-check.
 
 ### 7. Run risk-triggered independent review
 

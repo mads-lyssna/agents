@@ -13,10 +13,8 @@
 
 ## Tools
 
-The following non-standard CLI tools are available; prefer them over the defaults:
-
-- Prefer `rg` instead of `grep` (example: `rg "pattern"` instead of `grep -r "pattern"`)
-- Prefer `fd` instead of `find` (example: `fd "filename"` instead of `find . -name "filename"`)
+- Prefer `rg` for text search and `fd` for file discovery. Invoke binaries directly rather than relying on interactive shell aliases.
+- Prefer `gh` for GitHub operations such as reviewing PRs, inspecting Actions, and querying repositories. Use `git` for version control, including fetch and push.
 - Infer the package manager from the project lockfile; if no lockfile exists, fall back to system defaults (eg: npm)
 
 ## Git commits
@@ -40,8 +38,7 @@ The following non-standard CLI tools are available; prefer them over the default
 - Prioritise material risks: data loss, broken invariants, security boundaries, failure handling, and cross-component contracts. Skip trivial wrappers, straightforward transformations, and speculative edge cases unless they carry such risk.
 - Test observable behaviour, not implementation details. Use representative cases for distinct failure modes; avoid redundant coverage, exhaustive permutations, and broad snapshots of incidental structure.
 - Count fixtures, mocks, helpers, and validation scripts as part of the test’s maintenance cost. Use minimal valid inputs and existing infrastructure. If a test needs elaborate scaffolding, seek a simpler test boundary; do not build a testing subsystem for a small change.
-- Prefer strengthening or consolidating an existing test over adding another. Keep cleanup local, and stop when the meaningful risk is covered.
-
+- Review the finished diff: for each new test case, ask what meaningful failure would go undetected without it. If the answer is none, drop it. If an existing test can cover the risk with a focused assertion, strengthen that test instead. Remove any fixtures or helpers left unused by the change.
 
 ## Tool orchestration
 
