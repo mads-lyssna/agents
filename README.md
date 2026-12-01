@@ -21,6 +21,7 @@ Skills are loaded based on the task context rather than invoked for every reques
 | [plan](skills/plan/SKILL.md)               | Produce a written implementation plan that a future executor can use without the original conversation.                                                  |
 | [pr-review](skills/pr-review/SKILL.md)     | Collaboratively review a pull request by gathering context, independently reviewing the diff, and triaging reviewer feedback.                            |
 | [rebase-main](skills/rebase-main/SKILL.md) | Rebase the current branch onto the latest `origin/main`, resolve clear conflicts, and confirm before force-pushing with lease.                            |
+| [spec-tickets](skills/spec-tickets/SKILL.md) | Spec out PR-sized Linear tickets, milestones, and dependencies, then publish the approved breakdown. |
 
 ## Plan templates
 

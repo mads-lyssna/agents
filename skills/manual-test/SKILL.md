@@ -1,6 +1,6 @@
 ---
 name: manual-test
-description: Manually test a branch’s user-visible changes in a local browser. Use when asked to exercise changed flows or perform a local manual E2E check. Inspect existing E2E assertions to avoid duplicate checks; do not run automated tests.
+description: Manually test a branch’s user-visible changes in a local browser. Use when asked to exercise changed flows or perform a local manual E2E check. Inspect relevant E2E and integration tests to avoid duplicate checks; do not run automated tests.
 ---
 
 # Manual test
@@ -13,9 +13,9 @@ Translate the diff into distinct observable outcomes: who starts in what state, 
 
 Use the user’s requirements, PR or issue, and existing tests as evidence of intent. The implementation tells you what changed, not whether the change was wanted. Ask before testing if the answer determines which flows to exercise. If only the verdict is unclear, observe the behavior and ask about it in the report.
 
-## Check existing E2E coverage
+## Check existing automated coverage
 
-Look for tests of the affected flows and read their setup, actions, and assertions. Skip a manual check only when an applicable test exercises the relevant state and asserts the outcome in question, unless the user specifically requested a walkthrough of that flow. Cite the file and test name. Do not run the test or assume it passes in CI.
+Read the setup, actions, and assertions of E2E tests for the affected flows and any relevant integration tests. Match each assertion to the outcome it can verify: an integration test that checks the saved value does not establish that the browser submits the edit or displays the result. Skip a manual check only when an applicable test exercises the relevant state and asserts the outcome in question, unless the user specifically requested a walkthrough of that flow. Cite the file and test name. Do not run the test or assume it passes in CI.
 
 For example, a test that clicks Cancel and checks that the dialog closes does not establish that edits were discarded. Reopen the dialog in the browser and inspect the saved value.
 
@@ -29,12 +29,18 @@ If setup or a prerequisite fails, try the documented remedy or an obvious low-co
 
 ## Report
 
-Identify the branch and comparison base. Lead with significant failures or potentially serious behavior changes, even if intent is uncertain. Give each distinct outcome a short entry:
+Lead with your overall confidence in the changeset’s user-visible behavior. Identify the branch and comparison base, and explain in a sentence or two what supports or limits your confidence. Call out significant failures, blockers, or potentially serious behavior changes here, even if intent is uncertain. If the evidence is insufficient, say so.
+
+Then give each distinct outcome a short entry:
 
 - **Passed manually:** action and observed result.
 - **Failed manually:** shortest reproduction, expected result and its basis, and actual result.
-- **Covered by E2E; not run locally:** outcome and test reference.
+- **Covered by an automated test; not run locally:** outcome, test level (E2E or integration), file, and test name.
 - **Blocked:** check not completed, missing prerequisite, and what would unblock it.
 - **Needs clarification:** observation and a focused question about the intended result. Claim prior behavior only when supported by evidence.
 
 Distinguish what you saw from what a test asserts. Do not give the branch a blanket pass.
+
+### Automated test recommendations
+
+Close with any high-value coverage gaps the investigation revealed, or say none warrant a new test. For each recommendation, name the regression existing assertions would miss, why it matters, and the observable result to assert. Prefer strengthening an existing assertion or adding an integration test if it can catch the regression. Recommend a new E2E test only when a critical user journey needs browser-level coverage; explain why that protection justifies its runtime and maintenance cost. Focus the assertion on a stable user-visible outcome rather than incidental UI details. Recommend tests; do not implement them.
